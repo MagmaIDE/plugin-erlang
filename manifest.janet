@@ -11,7 +11,6 @@
    :entry "main.janet"
    :languages ["erlang"]
    :extensions {"erlang" ["erl" "hrl"]}
-   :lsp {"erlang" {:markers ["rebar.config" "erlang.mk"] :single-file true}}
    :toolchain {:id "erlang.rebar3"
                :language "erlang"
                :detect ["rebar.config"]

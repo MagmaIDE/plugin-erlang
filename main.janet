@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "erlang" "treesitter")
-(semantic/register-provider "erlang" "lsp")
-
 # ── Major mode ───────────────────────────────────────────────────────────────
 
 (major-mode/define "erlang-mode"
@@ -16,8 +14,6 @@
             (option/set-local "indent-width" width))})
 
 # ── Formatting ───────────────────────────────────────────────────────────────
-
-(formatter/register "erlang" {:command "erlfmt" :args @["-"]})
 
 # ── Test detection (EUnit `*_test()`) & run-gutter ───────────────────────────
 
@@ -70,3 +66,5 @@
 (keymap/set "g t" "lsp-type-definition" :erlang-mode)
 (keymap/set "space c t" "erlang-run-test-at-cursor" :erlang-mode)
 (keymap/set "space c l" "erlang-dialyzer" :erlang-mode)
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))
